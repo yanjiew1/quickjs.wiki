@@ -2,7 +2,7 @@
 
 [Guide contents](https://github.com/yanjiew1/quickjs/wiki/Code-Guide) · [繁體中文](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-zh-TW)
 
-Source baseline: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+Source baseline: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## What this guide is for
 
@@ -31,6 +31,10 @@ Each chapter opens up part of that journey. Read Chapters 1–4 in order first. 
 2. [Runtime, values, and memory](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-02-Runtime-and-Memory)
 3. [Objects and properties](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-03-Objects-and-Properties)
 4. [From JavaScript text to execution](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-and-VM)
+   - [4.1 Compiler passes and emitted code](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-Passes)
+   - [4.2 Variable scope, bindings, and closures](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Variable-Scope)
+   - [4.3 Reading bytecode and its metadata](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Bytecode-Details)
+   - [4.4 Inside the virtual machine](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-VM-Execution)
 5. [Modules and serialized bytecode](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-05-Modules-and-Bytecode)
 6. [Built-ins, iterators, and asynchronous work](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-06-Builtins-and-Async)
 7. [RegExp, Unicode, and support libraries](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-07-RegExp-and-Unicode)
@@ -53,9 +57,9 @@ Each chapter opens up part of that journey. Read Chapters 1–4 in order first. 
 
 ## Scope and how to use source links
 
-The documented baseline is `main` at **64bf879f422f6a0355a22751d22fe60f13b3f660**, reviewed on **2026-10-15**. Source links are pinned to that commit, so they remain useful after later edits. Search by the named function when reading a newer revision. These pages describe implementation behavior, not a promise of complete ECMAScript conformance.
+The documented baseline is `main` at **9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54**, reviewed on **2026-10-15**. Source links are pinned to that commit, so they remain useful after later edits. Search by the named function when reading a newer revision. These pages describe implementation behavior, not a promise of complete ECMAScript conformance.
 
-The separate `temporal` and `intl` branches are outside this baseline. Do not assume their implementations, backends, or build options exist on `main` just because a CI command passes an unused variable with a similar name. The regular project manual, [doc/quickjs.texi](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/doc/quickjs.texi), complements this guide with command-line and embedding reference material.
+The separate `temporal` and `intl` branches are outside this baseline. Do not assume their implementations, backends, or build options exist on `main` just because a CI command passes an unused variable with a similar name. The regular project manual, [doc/quickjs.texi](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/doc/quickjs.texi), complements this guide with command-line and embedding reference material.
 
 ## Suggested reading by task
 

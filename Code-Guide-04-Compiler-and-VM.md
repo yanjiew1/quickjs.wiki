@@ -2,7 +2,7 @@
 
 [Guide contents](https://github.com/yanjiew1/quickjs/wiki/Code-Guide) · [繁體中文](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-and-VM-zh-TW)
 
-Source baseline: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+Source baseline: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## The compiler and VM solve different problems
 
@@ -28,16 +28,25 @@ flowchart LR
     S --> V[VM: execute instructions]
 ```
 
+## Detailed walkthroughs
+
+Continue with these four linked sections. They use actual compiler dumps and explain scope handling before following individual VM instructions.
+
+- [4.1 Compiler passes and emitted code](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-Passes)
+- [4.2 Variable scope, bindings, and closures](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Variable-Scope)
+- [4.3 Reading bytecode and its metadata](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Bytecode-Details)
+- [4.4 Inside the virtual machine](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-VM-Execution)
+
 ## Read these files in order
 
-1. [JS_Eval](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/eval.c#L308) is a public entry. Follow the internal evaluation setup, parse, function creation, and compile-only/execution decision.
-2. [src/quickjs/compiler/lexer.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/lexer.c) recognizes tokens such as identifiers, numbers, strings, and punctuation. The shared [src/quickjs/internal/parse-state.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/parse-state.h) and [src/quickjs/parse-state.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/parse-state.c) support both JavaScript and JSON parsing.
-3. [js_parse_program](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/parser.c#L7915) handles grammar, scopes, declarations, expressions, and statements. It emits bytecode while parsing rather than first constructing a complete standalone AST (abstract syntax tree).
-4. [js_create_function](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/backend.c#L3597) finishes function compilation: resolves bindings, compiles nested functions, rewrites temporary instructions, resolves jumps, and builds runtime bytecode.
-5. [compute_stack_size](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/stack-analysis.c#L87) analyzes stack use over control flow so a function's operand storage can be sized.
-6. [JS_CallInternal](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/vm.c#L2431) executes calls and bytecode.
+1. [JS_Eval](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/eval.c#L308) is a public entry. Follow the internal evaluation setup, parse, function creation, and compile-only/execution decision.
+2. [src/quickjs/compiler/lexer.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/lexer.c) recognizes tokens such as identifiers, numbers, strings, and punctuation. The shared [src/quickjs/internal/parse-state.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/parse-state.h) and [src/quickjs/parse-state.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/parse-state.c) support both JavaScript and JSON parsing.
+3. [js_parse_program](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/parser.c#L7915) handles grammar, scopes, declarations, expressions, and statements. It emits bytecode while parsing rather than first constructing a complete standalone AST (abstract syntax tree).
+4. [js_create_function](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/backend.c#L3597) finishes function compilation: resolves bindings, compiles nested functions, rewrites temporary instructions, resolves jumps, and builds runtime bytecode.
+5. [compute_stack_size](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/stack-analysis.c#L87) analyzes stack use over control flow so a function's operand storage can be sized.
+6. [JS_CallInternal](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/vm.c#L2431) executes calls and bytecode.
 
-`JSFunctionDef` in [src/quickjs/compiler/compiler-state.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/compiler-state.h) is mutable compilation state. `JSFunctionBytecode` in [src/quickjs/internal/function.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/function.h) is the compiled function representation. A callable function object refers to that bytecode plus the captured environment. These three objects serve different lifetimes; they are not interchangeable.
+`JSFunctionDef` in [src/quickjs/compiler/compiler-state.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/compiler-state.h) is mutable compilation state. `JSFunctionBytecode` in [src/quickjs/internal/function.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/function.h) is the compiled function representation. A callable function object refers to that bytecode plus the captured environment. These three objects serve different lifetimes; they are not interchangeable.
 
 ## What a stack-based VM does
 
@@ -49,7 +58,7 @@ For addition, inspect fast cases for ordinary numbers, then follow slow cases fo
 
 ## How to read opcode definitions and dispatch
 
-[src/quickjs/opcode-defs.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/opcode-defs.h) is repeatedly included with different meanings for `DEF`. One use produces instruction identifiers; others produce metadata and dispatch entries. This C preprocessor technique keeps several generated views consistent. Read the `DEF` macro immediately before each include.
+[src/quickjs/opcode-defs.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/opcode-defs.h) is repeatedly included with different meanings for `DEF`. One use produces instruction identifiers; others produce metadata and dispatch entries. This C preprocessor technique keeps several generated views consistent. Read the `DEF` macro immediately before each include.
 
 For a concrete row, `DEF(push_i32, 5, 0, 1, i32)` describes an instruction named `push_i32`, occupying five bytes, popping no values and pushing one, with an `i32` operand format. The five bytes include the opcode and its four-byte signed operand. This is how the same definition can inform instruction decoding and stack analysis.
 
@@ -61,7 +70,7 @@ The backend also folds logical negation followed by a conditional jump by invert
 
 For `obj[key()] = rhs()`, key evaluation and the established reference precede the right-hand expression. For compound assignments, fetching the old value is another observable step. The parser/backend decide what reference information survives; the VM performs later reads/writes against that reference. Do not fix order by simply delaying all lookup until the final write: getters, proxies, global environments, and abrupt completions can distinguish the two.
 
-A useful debugging strategy is to ask separately: **was the correct instruction sequence emitted, and did the VM execute it correctly?** [src/quickjs/compiler/bytecode-dump.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/bytecode-dump.c) and [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/bytecode-format.c) help inspect instructions and source locations. Debug dump controls are compile-time options in this codebase; do not assume an arbitrary `qjs --dump-bytecode` flag exists.
+A useful debugging strategy is to ask separately: **was the correct instruction sequence emitted, and did the VM execute it correctly?** [src/quickjs/compiler/bytecode-dump.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/bytecode-dump.c) and [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/bytecode-format.c) help inspect instructions and source locations. Debug dump controls are compile-time options in this codebase; do not assume an arbitrary `qjs --dump-bytecode` flag exists.
 
 ## Reading exercise
 

@@ -2,7 +2,7 @@
 
 [Guide contents](https://github.com/yanjiew1/quickjs/wiki/Code-Guide) · [繁體中文](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-05-Modules-and-Bytecode-zh-TW)
 
-Source baseline: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+Source baseline: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## A module is more than a source file
 
@@ -29,10 +29,10 @@ An import is a **live binding**, not a one-time copy. The engine must preserve t
 
 | Layer | Source | Responsibility |
 | --- | --- | --- |
-| Syntax | [src/quickjs/compiler/parser.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/parser.c) | Recognize import/export declarations and create compilation records. |
-| Module records and linking | [src/quickjs/module.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/module.c) and [src/quickjs/internal/module.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/module.h) | Names, exports, namespace objects, loader hooks, dependencies, and binding connections. |
-| Evaluation | [src/quickjs/module-evaluation.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/module-evaluation.c) | Traverse dependencies, execute bodies, and track asynchronous evaluation. |
-| Host loading | [src/quickjs-libc/module-loader.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs-libc/module-loader.c) | Obtain modules from the host environment, including file/native/JSON loading paths. |
+| Syntax | [src/quickjs/compiler/parser.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/parser.c) | Recognize import/export declarations and create compilation records. |
+| Module records and linking | [src/quickjs/module.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/module.c) and [src/quickjs/internal/module.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/module.h) | Names, exports, namespace objects, loader hooks, dependencies, and binding connections. |
+| Evaluation | [src/quickjs/module-evaluation.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/module-evaluation.c) | Traverse dependencies, execute bodies, and track asynchronous evaluation. |
+| Host loading | [src/quickjs-libc/module-loader.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs-libc/module-loader.c) | Obtain modules from the host environment, including file/native/JSON loading paths. |
 
 The engine handles JavaScript module semantics. The host decides where module content comes from. Public hooks such as `JS_SetModuleLoaderFunc`, `JS_SetModuleLoaderFunc2`, and `JS_SetModuleNormalizeFunc2` let an embedder supply policy. Look at the actual typedefs in `include/quickjs.h` before writing a callback, especially for import attributes.
 
@@ -40,7 +40,7 @@ A **namespace object** exposes a module's exports through the language's special
 
 ## Asynchronous module evaluation
 
-A module can pause for top-level `await`; importing modules may have to wait for it. [js_evaluate_module](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/module-evaluation.c#L397) and its dependency traversal track that state and propagate fulfillment or rejection. Do not mark a module fully evaluated merely because its synchronous prefix has run.
+A module can pause for top-level `await`; importing modules may have to wait for it. [js_evaluate_module](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/module-evaluation.c#L397) and its dependency traversal track that state and propagate fulfillment or rejection. Do not mark a module fully evaluated merely because its synchronous prefix has run.
 
 Promise jobs and the host event loop connect this subsystem to Chapters 6 and 8. A host that never executes pending jobs cannot expect asynchronous module work to finish.
 
@@ -48,10 +48,10 @@ Promise jobs and the host event loop connect this subsystem to Chapters 6 and 8.
 
 There are two different concerns:
 
-- [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/bytecode-format.c) and [src/quickjs/internal/bytecode.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/bytecode.h) describe/use instruction metadata, compact integer encoding helpers, source-position lookup, and byte swapping of instruction operands.
-- [src/quickjs/serialization/writer.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/serialization/writer.c) and [src/quickjs/serialization/reader.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/serialization/reader.c) implement `JS_WriteObject` and `JS_ReadObject`: how a graph of supported values, functions, and modules is serialized and reconstructed.
+- [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/bytecode-format.c) and [src/quickjs/internal/bytecode.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/bytecode.h) describe/use instruction metadata, compact integer encoding helpers, source-position lookup, and byte swapping of instruction operands.
+- [src/quickjs/serialization/writer.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/serialization/writer.c) and [src/quickjs/serialization/reader.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/serialization/reader.c) implement `JS_WriteObject` and `JS_ReadObject`: how a graph of supported values, functions, and modules is serialized and reconstructed.
 
-[src/quickjs/serialization/format.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/serialization/format.h) defines serialization tags and `BC_VERSION` (13 at this baseline). This is a versioned engine format, not a standardized JavaScript interchange format.
+[src/quickjs/serialization/format.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/serialization/format.h) defines serialization tags and `BC_VERSION` (13 at this baseline). This is a versioned engine format, not a standardized JavaScript interchange format.
 
 The compact integer helpers named `leb128` store seven data bits per byte with a continuation flag; signed variants encode signed values. They are used to save space for variable-sized integers. They do not themselves parse JavaScript numbers.
 
@@ -59,7 +59,7 @@ The writer has a byte-swapped output option and the reader handles corresponding
 
 ## Where qjsc fits
 
-[tools/qjsc.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tools/qjsc.c) compiles source through the engine and emits data/C integration or drives executable production. The resulting program still includes the engine needed to execute that bytecode; `qjsc` is not a general JavaScript-to-native optimizing compiler.
+[tools/qjsc.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tools/qjsc.c) compiles source through the engine and emits data/C integration or drives executable production. The resulting program still includes the engine needed to execute that bytecode; `qjsc` is not a general JavaScript-to-native optimizing compiler.
 
 For a loading failure, first determine whether it is a source parse error, host lookup problem, link error, evaluation rejection, or serialization mismatch. This classification usually tells you which owner to read before touching the others.
 

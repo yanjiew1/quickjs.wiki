@@ -2,13 +2,13 @@
 
 [Guide contents](https://github.com/yanjiew1/quickjs/wiki/Code-Guide) · [繁體中文](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-02-Runtime-and-Memory-zh-TW)
 
-Source baseline: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+Source baseline: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## Three things to distinguish first
 
 `JSRuntime *rt` is an engine instance. `JSContext *ctx` is an execution environment within that runtime. `JSValue v` is a value handled by the engine. They are not interchangeable: creating another context gives you new globals and intrinsics, while still sharing the runtime's allocator, atom table, and job machinery.
 
-Read [src/quickjs/internal/runtime.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/runtime.h) next to [JS_NewRuntime2](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/runtime.c#L117) and [JS_NewContext](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/runtime.c#L623). The structure shows the state; the creation and destruction paths explain its ownership. `JS_NewContextRaw` installs the minimum environment, and `JS_NewContext` adds the usual intrinsic groups. Partial initialization can fail, so cleanup must also work before the entire environment exists.
+Read [src/quickjs/internal/runtime.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/runtime.h) next to [JS_NewRuntime2](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/runtime.c#L117) and [JS_NewContext](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/runtime.c#L623). The structure shows the state; the creation and destruction paths explain its ownership. `JS_NewContextRaw` installs the minimum environment, and `JS_NewContext` adds the usual intrinsic groups. Partial initialization can fail, so cleanup must also work before the entire environment exists.
 
 A runtime is not a general-purpose concurrently callable engine handle. The Worker host support creates separate runtimes; sharing raw `JSValue` objects between independent runtimes is not how worker messages work.
 
@@ -46,7 +46,7 @@ For each allocation or conversion, read the success and error branches together.
 
 ## Read a small real helper
 
-Open [JS_ToPrimitiveFree](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/value/conversion.c#L37). Its first branch is:
+Open [JS_ToPrimitiveFree](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/value/conversion.c#L37). Its first branch is:
 
 ```c
 if (JS_VALUE_GET_TAG(val) != JS_TAG_OBJECT)
@@ -59,17 +59,17 @@ The `value/` directory groups operations over values: `conversion.c` implements 
 
 ## Reference counting and cycle collection
 
-Reference counting can release an object as soon as its last strong reference disappears, but cannot alone reclaim a cycle such as `o.self = o`. [JS_RunGCInternal](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/gc.c#L521) coordinates cycle collection. At a high level, the collector subtracts references contributed by GC-managed children, identifies objects kept alive from outside the candidate cycles, and releases unreachable cycles. This is a reading model; follow `gc_decref`, `gc_scan`, and `gc_free_cycles` for the actual bookkeeping.
+Reference counting can release an object as soon as its last strong reference disappears, but cannot alone reclaim a cycle such as `o.self = o`. [JS_RunGCInternal](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/gc.c#L521) coordinates cycle collection. At a high level, the collector subtracts references contributed by GC-managed children, identifies objects kept alive from outside the candidate cycles, and releases unreachable cycles. This is a reading model; follow `gc_decref`, `gc_scan`, and `gc_free_cycles` for the actual bookkeeping.
 
 Native classes with JS-valued fields need both cleanup and tracing. Their **finalizer** releases owned resources; their **mark callback** tells cycle collection which managed children they reference. A finalizer alone cannot describe reachability. See the class registration in `runtime.c`, the class API in `include/quickjs.h`, and the owning implementation's callbacks.
 
 ## Why the allocator is a separate concern
 
-[src/quickjs/allocator.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/allocator.c) owns allocator operations; [src/quickjs/internal/allocator-types.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/allocator-types.h) defines allocator state and block headers; [src/quickjs/internal/allocator-inlines.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/allocator-inlines.h) exposes selected fast paths to engine callers. This fork keeps reference-count metadata immediately before the payload in the allocator header. Do not assume older QuickJS diagrams placing all metadata inside each payload match this tree.
+[src/quickjs/allocator.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/allocator.c) owns allocator operations; [src/quickjs/internal/allocator-types.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/allocator-types.h) defines allocator state and block headers; [src/quickjs/internal/allocator-inlines.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/allocator-inlines.h) exposes selected fast paths to engine callers. This fork keeps reference-count metadata immediately before the payload in the allocator header. Do not assume older QuickJS diagrams placing all metadata inside each payload match this tree.
 
 The small-block allocator groups allocations into arenas; larger requests use a separate path. ASan builds deliberately use the large-block path so the sanitizer can observe individual allocations. Therefore sanitizer timing is not representative of the normal allocator's performance.
 
-[JS_NewObjectFromShape](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/object.c#L746) calls `js_trigger_gc` before object storage is allocated. The estimate includes both the object header and upcoming property capacity; the allocations themselves remain separate. The explicit comment explains why a property-heavy object must not be judged by header size alone.
+[JS_NewObjectFromShape](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/object.c#L746) calls `js_trigger_gc` before object storage is allocated. The estimate includes both the object header and upcoming property capacity; the allocations themselves remain separate. The explicit comment explains why a property-heavy object must not be judged by header size alone.
 
 ## Reading exercise: follow a lifetime
 

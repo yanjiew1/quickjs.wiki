@@ -2,7 +2,7 @@
 
 [導讀目錄](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-zh-TW) · [English](https://github.com/yanjiew1/quickjs/wiki/Code-Guide)
 
-原始碼基準: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+原始碼基準: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## 這份導讀是給誰看的
 
@@ -31,6 +31,10 @@ JavaScript 引擎是一個接收 JavaScript 並讓它執行的程式。這裡的
 2. [Runtime、值與記憶體](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-02-Runtime-and-Memory-zh-TW)
 3. [物件與屬性](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-03-Objects-and-Properties-zh-TW)
 4. [從 JavaScript 文字到執行](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-and-VM-zh-TW)
+   - [4.1 Compiler passes 與指令產生](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-Passes-zh-TW)
+   - [4.2 變數 scope、binding 與 closure](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Variable-Scope-zh-TW)
+   - [4.3 讀懂 bytecode 與 metadata](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Bytecode-Details-zh-TW)
+   - [4.4 VM 內部執行流程](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-VM-Execution-zh-TW)
 5. [模組與位元組碼序列化](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-05-Modules-and-Bytecode-zh-TW)
 6. [內建物件、迭代器與非同步工作](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-06-Builtins-and-Async-zh-TW)
 7. [RegExp、Unicode 與支援函式庫](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-07-RegExp-and-Unicode-zh-TW)
@@ -53,9 +57,9 @@ JavaScript 引擎是一個接收 JavaScript 並讓它執行的程式。這裡的
 
 ## 文件範圍與原始碼連結
 
-本導讀以 `main` 的 **64bf879f422f6a0355a22751d22fe60f13b3f660** 為基準，檢視日期為 **2026-10-15**。原始碼連結固定到這個 commit，避免後續修改讓連結指向不同實作；閱讀新版時，可以用文中提供的函式名稱搜尋。這是實作導讀，不代表對完整 ECMAScript 相容性的保證。
+本導讀以 `main` 的 **9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54** 為基準，檢視日期為 **2026-10-15**。原始碼連結固定到這個 commit，避免後續修改讓連結指向不同實作；閱讀新版時，可以用文中提供的函式名稱搜尋。這是實作導讀，不代表對完整 ECMAScript 相容性的保證。
 
-另外的 `temporal` 與 `intl` branches 不在這個基準的說明範圍內。不能只因 CI 傳入同名但未使用的變數，就認為 `main` 具有那些實作、backend 或建置選項。專案原有手冊 [doc/quickjs.texi](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/doc/quickjs.texi) 則可搭配查詢命令列與 embedding API 的使用方式。
+另外的 `temporal` 與 `intl` branches 不在這個基準的說明範圍內。不能只因 CI 傳入同名但未使用的變數，就認為 `main` 具有那些實作、backend 或建置選項。專案原有手冊 [doc/quickjs.texi](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/doc/quickjs.texi) 則可搭配查詢命令列與 embedding API 的使用方式。
 
 ## 依工作選擇閱讀路線
 

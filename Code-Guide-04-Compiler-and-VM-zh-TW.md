@@ -2,7 +2,7 @@
 
 [導讀目錄](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-zh-TW) · [English](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-and-VM)
 
-原始碼基準: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+原始碼基準: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## Compiler 與 VM 解決不同問題
 
@@ -28,16 +28,25 @@ flowchart LR
     S --> V[VM：執行指令]
 ```
 
+## 詳細導讀
+
+接著可閱讀以下四節，以實際 compiler dumps 說明 scope 如何處理，再逐步追 VM instructions。
+
+- [4.1 Compiler passes 與指令產生](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Compiler-Passes-zh-TW)
+- [4.2 變數 scope、binding 與 closure](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Variable-Scope-zh-TW)
+- [4.3 讀懂 bytecode 與 metadata](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-Bytecode-Details-zh-TW)
+- [4.4 VM 內部執行流程](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-04-VM-Execution-zh-TW)
+
 ## 建議依這個順序讀
 
-1. [JS_Eval](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/eval.c#L308) 是 public entry。追內部的 evaluation setup、parse、建立 function，以及 compile-only／直接執行的分流。
-2. [src/quickjs/compiler/lexer.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/lexer.c) 辨認 identifier、number、string、標點等 tokens。[src/quickjs/internal/parse-state.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/parse-state.h) 與 [src/quickjs/parse-state.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/parse-state.c) 是 JavaScript 與 JSON parser 共用的支援。
-3. [js_parse_program](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/parser.c#L7915) 處理文法、scope、declaration、expression 與 statement。它在 parsing 時直接產生 bytecode，不是先建立一棵完整、獨立的 AST（抽象語法樹）。
-4. [js_create_function](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/backend.c#L3597) 完成 function compilation：解析 bindings、編譯 nested functions、改寫暫時指令、解析 jumps，並建立 runtime bytecode。
-5. [compute_stack_size](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/stack-analysis.c#L87) 沿 control flow 分析 stack 用量，讓函式可以配置足夠的 operand storage。
-6. [JS_CallInternal](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/vm.c#L2431) 執行函式呼叫與 bytecode。
+1. [JS_Eval](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/eval.c#L308) 是 public entry。追內部的 evaluation setup、parse、建立 function，以及 compile-only／直接執行的分流。
+2. [src/quickjs/compiler/lexer.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/lexer.c) 辨認 identifier、number、string、標點等 tokens。[src/quickjs/internal/parse-state.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/parse-state.h) 與 [src/quickjs/parse-state.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/parse-state.c) 是 JavaScript 與 JSON parser 共用的支援。
+3. [js_parse_program](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/parser.c#L7915) 處理文法、scope、declaration、expression 與 statement。它在 parsing 時直接產生 bytecode，不是先建立一棵完整、獨立的 AST（抽象語法樹）。
+4. [js_create_function](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/backend.c#L3597) 完成 function compilation：解析 bindings、編譯 nested functions、改寫暫時指令、解析 jumps，並建立 runtime bytecode。
+5. [compute_stack_size](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/stack-analysis.c#L87) 沿 control flow 分析 stack 用量，讓函式可以配置足夠的 operand storage。
+6. [JS_CallInternal](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/vm.c#L2431) 執行函式呼叫與 bytecode。
 
-[src/quickjs/compiler/compiler-state.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/compiler-state.h) 的 `JSFunctionDef` 是可變的 compilation state；[src/quickjs/internal/function.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/internal/function.h) 的 `JSFunctionBytecode` 是編譯後的函式表示法；真正能呼叫的 function object，則參考 bytecode 與捕捉到的環境。它們的用途與生命週期不同，不能混為一談。
+[src/quickjs/compiler/compiler-state.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/compiler-state.h) 的 `JSFunctionDef` 是可變的 compilation state；[src/quickjs/internal/function.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/internal/function.h) 的 `JSFunctionBytecode` 是編譯後的函式表示法；真正能呼叫的 function object，則參考 bytecode 與捕捉到的環境。它們的用途與生命週期不同，不能混為一談。
 
 ## Stack-based VM 在做什麼
 
@@ -49,7 +58,7 @@ flowchart LR
 
 ## Opcode definitions 與 dispatch 怎麼讀
 
-[src/quickjs/opcode-defs.h](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/opcode-defs.h) 會在不同 `DEF` 定義下被重複 include。有時用來產生 instruction identifiers，有時產生 metadata 或 dispatch entries。這種 C preprocessor 寫法讓多種衍生資料保持一致；每次都要先看 include 前的 `DEF`。
+[src/quickjs/opcode-defs.h](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/opcode-defs.h) 會在不同 `DEF` 定義下被重複 include。有時用來產生 instruction identifiers，有時產生 metadata 或 dispatch entries。這種 C preprocessor 寫法讓多種衍生資料保持一致；每次都要先看 include 前的 `DEF`。
 
 例如 `DEF(push_i32, 5, 0, 1, i32)` 這一列，表示 instruction 名為 `push_i32`，占五個 bytes，不 pop value、push 一個 value，operand format 是 `i32`。五個 bytes 包含 opcode 與四個 bytes 的 signed operand。這樣，同一份定義就能同時提供 instruction decoding 與 stack analysis 所需資訊。
 
@@ -61,7 +70,7 @@ Backend 也會把 logical negation 接 conditional jump 的情況，轉成相反
 
 `obj[key()] = rhs()` 會先計算 key 並建立 reference，再處理右邊；compound assignment 還有讀取舊值的可觀察步驟。Parser/backend 決定保留哪些 reference information，VM 再依這份 reference 執行讀寫。不能為了修順序，就把所有 lookup 延到最後一次 write：getter、Proxy、global environment 與 abrupt completion 都可能看出差異。
 
-實用的除錯切法是分別問：**產生的 instruction sequence 是否正確？VM 是否正確執行它？** [src/quickjs/compiler/bytecode-dump.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/compiler/bytecode-dump.c) 與 [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/src/quickjs/bytecode-format.c) 可協助查看指令與 source locations。這裡的 debug dump controls 是 compile-time options，不要假設有任意的 `qjs --dump-bytecode` 選項。
+實用的除錯切法是分別問：**產生的 instruction sequence 是否正確？VM 是否正確執行它？** [src/quickjs/compiler/bytecode-dump.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/compiler/bytecode-dump.c) 與 [src/quickjs/bytecode-format.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/src/quickjs/bytecode-format.c) 可協助查看指令與 source locations。這裡的 debug dump controls 是 compile-time options，不要假設有任意的 `qjs --dump-bytecode` 選項。
 
 ## 閱讀練習
 

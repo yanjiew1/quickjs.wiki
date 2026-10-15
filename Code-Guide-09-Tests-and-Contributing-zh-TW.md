@@ -2,7 +2,7 @@
 
 [導讀目錄](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-zh-TW) · [English](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-09-Tests-and-Contributing)
 
-原始碼基準: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+原始碼基準: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## 先提出一個小而可觀察的主張
 
@@ -14,12 +14,12 @@ Correctness 修改要把目前 ECMAScript algorithm 與實作一起讀。Algorit
 
 | 測試層 | 協助確認什麼 | 從哪裡開始 |
 | --- | --- | --- |
-| Repository JS tests | 可觀察的 language／built-in／host 行為 | [tests/test_language.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_language.js)、[tests/test_builtin.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_builtin.js)、[tests/test_std.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_std.js)。 |
-| Realm tests | Cross-realm identity 與 lifetime | [tests/test_realm.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_realm.js)、[tests/test_iterator_realms.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_iterator_realms.js)。 |
-| Repository C tests | Embedding contracts、allocation failure、低層狀態 | [tests/test_api.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_api.c)、[tests/test_allocator.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_allocator.c)、[tests/test_unicode_oom.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_unicode_oom.c)。 |
-| Test262 | 大型外部測試集的標準相容性 | [tools/run-test262.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tools/run-test262.c)、[test262.conf](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/test262.conf)、[tests/test262.patch](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test262.patch)。 |
-| Fuzz support | Parser/runtime 壓力、cleanup、timeout | [fuzz/README](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/fuzz/README)、[tests/test_fuzz_allocations.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_fuzz_allocations.c)。 |
-| Benchmarks | 執行成本的變化 | [tools/benchmarks/README.md](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tools/benchmarks/README.md)、[tests/microbench.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/microbench.js)。 |
+| Repository JS tests | 可觀察的 language／built-in／host 行為 | [tests/test_language.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_language.js)、[tests/test_builtin.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_builtin.js)、[tests/test_std.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_std.js)。 |
+| Realm tests | Cross-realm identity 與 lifetime | [tests/test_realm.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_realm.js)、[tests/test_iterator_realms.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_iterator_realms.js)。 |
+| Repository C tests | Embedding contracts、allocation failure、低層狀態 | [tests/test_api.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_api.c)、[tests/test_allocator.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_allocator.c)、[tests/test_unicode_oom.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_unicode_oom.c)。 |
+| Test262 | 大型外部測試集的標準相容性 | [tools/run-test262.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tools/run-test262.c)、[test262.conf](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/test262.conf)、[tests/test262.patch](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test262.patch)。 |
+| Fuzz support | Parser/runtime 壓力、cleanup、timeout | [fuzz/README](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/fuzz/README)、[tests/test_fuzz_allocations.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_fuzz_allocations.c)。 |
+| Benchmarks | 執行成本的變化 | [tools/benchmarks/README.md](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tools/benchmarks/README.md)、[tests/microbench.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/microbench.js)。 |
 
 `make test` 整合 native tests、JS tests、命令列／compiler tests、RegExp tests、build-dependency checks 與 harness checks，和外部完整 Test262 suite 不同。JS 能表達的 defect 優先寫 JS test；若主張的核心是精準 allocation failure、C callback contract 或無法從 JS 觀察的狀態，就使用 native test。
 
@@ -53,10 +53,10 @@ Worker count 預設使用可用 processors。Runner 的 `-T` 控制平行執行�
 
 ## 應該檢查哪個 CI workflow
 
-- [.github/workflows/ci.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci.yml)：一般 Linux、LTO、32-bit、Windows 與 macOS。
-- [.github/workflows/ci-sanitizers.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci-sanitizers.yml)：GCC／Clang ASan、UBSan、MSan 與 macOS sanitizer coverage；Linux jobs 包含 Test262。
-- [.github/workflows/ci-qemu.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci-qemu.yml)：另外分出的較慢 emulated／platform coverage。
-- [.github/workflows/benchmarks.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/benchmarks.yml)：parent 與 candidate 的參考性效能報告。
+- [.github/workflows/ci.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci.yml)：一般 Linux、LTO、32-bit、Windows 與 macOS。
+- [.github/workflows/ci-sanitizers.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci-sanitizers.yml)：GCC／Clang ASan、UBSan、MSan 與 macOS sanitizer coverage；Linux jobs 包含 Test262。
+- [.github/workflows/ci-qemu.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci-qemu.yml)：另外分出的較慢 emulated／platform coverage。
+- [.github/workflows/benchmarks.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/benchmarks.yml)：parent 與 candidate 的參考性效能報告。
 
 要看失敗的 **step 與確切 commit**，不只是整個 workflow 的紅綠燈。確定改寫 commit 時，取消舊 commit 尚未完成的 runs，避免有效工作一直排在後面；取代共用 history 以前，保存必要的 history backup。
 

@@ -2,7 +2,7 @@
 
 [Guide contents](https://github.com/yanjiew1/quickjs/wiki/Code-Guide) · [繁體中文](https://github.com/yanjiew1/quickjs/wiki/Code-Guide-09-Tests-and-Contributing-zh-TW)
 
-Source baseline: [`main` @ 64bf879f](https://github.com/yanjiew1/quickjs/tree/64bf879f422f6a0355a22751d22fe60f13b3f660) · 2026-10-15
+Source baseline: [`main` @ 9c00c24a](https://github.com/yanjiew1/quickjs/tree/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54) · 2026-10-15
 
 ## Make a small, observable claim first
 
@@ -14,12 +14,12 @@ For a correctness change, read the relevant current ECMAScript algorithm and the
 
 | Test layer | What it helps establish | Where to begin |
 | --- | --- | --- |
-| JS repository tests | Observable language/built-in/host behavior | [tests/test_language.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_language.js), [tests/test_builtin.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_builtin.js), [tests/test_std.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_std.js) |
-| Realm tests | Cross-realm identity and lifetime behavior | [tests/test_realm.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_realm.js), [tests/test_iterator_realms.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_iterator_realms.js) |
-| C repository tests | Embedding contracts, allocation failures, low-level state | [tests/test_api.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_api.c), [tests/test_allocator.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_allocator.c), [tests/test_unicode_oom.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_unicode_oom.c) |
-| Test262 | Standard conformance over a large external corpus | [tools/run-test262.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tools/run-test262.c), [test262.conf](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/test262.conf), [tests/test262.patch](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test262.patch) |
-| Fuzz support | Parser/runtime stress, cleanup, timeouts | [fuzz/README](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/fuzz/README), [tests/test_fuzz_allocations.c](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/test_fuzz_allocations.c) |
-| Benchmarks | Changes in execution cost | [tools/benchmarks/README.md](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tools/benchmarks/README.md), [tests/microbench.js](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/tests/microbench.js) |
+| JS repository tests | Observable language/built-in/host behavior | [tests/test_language.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_language.js), [tests/test_builtin.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_builtin.js), [tests/test_std.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_std.js) |
+| Realm tests | Cross-realm identity and lifetime behavior | [tests/test_realm.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_realm.js), [tests/test_iterator_realms.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_iterator_realms.js) |
+| C repository tests | Embedding contracts, allocation failures, low-level state | [tests/test_api.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_api.c), [tests/test_allocator.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_allocator.c), [tests/test_unicode_oom.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_unicode_oom.c) |
+| Test262 | Standard conformance over a large external corpus | [tools/run-test262.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tools/run-test262.c), [test262.conf](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/test262.conf), [tests/test262.patch](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test262.patch) |
+| Fuzz support | Parser/runtime stress, cleanup, timeouts | [fuzz/README](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/fuzz/README), [tests/test_fuzz_allocations.c](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/test_fuzz_allocations.c) |
+| Benchmarks | Changes in execution cost | [tools/benchmarks/README.md](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tools/benchmarks/README.md), [tests/microbench.js](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/tests/microbench.js) |
 
 `make test` collects native tests, JS tests, command-line/compiler tests, RegExp tests, build-dependency checks, and harness checks. It is different from the external full Test262 suite. Add a JS test when JS can express the defect; use a native test when exact allocation failures, C callback contracts, or inaccessible engine state are central to the claim.
 
@@ -53,10 +53,10 @@ Read exclusions, feature skips, and the expected error baseline before interpret
 
 ## Which CI workflow to inspect
 
-- [.github/workflows/ci.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci.yml): regular Linux, LTO, 32-bit, Windows, and macOS jobs.
-- [.github/workflows/ci-sanitizers.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci-sanitizers.yml): GCC/Clang ASan and UBSan, MSan, and macOS sanitizer coverage; Linux jobs include Test262.
-- [.github/workflows/ci-qemu.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/ci-qemu.yml): separate slower emulated/platform coverage.
-- [.github/workflows/benchmarks.yml](https://github.com/yanjiew1/quickjs/blob/64bf879f422f6a0355a22751d22fe60f13b3f660/.github/workflows/benchmarks.yml): informational parent-versus-candidate performance reports.
+- [.github/workflows/ci.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci.yml): regular Linux, LTO, 32-bit, Windows, and macOS jobs.
+- [.github/workflows/ci-sanitizers.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci-sanitizers.yml): GCC/Clang ASan and UBSan, MSan, and macOS sanitizer coverage; Linux jobs include Test262.
+- [.github/workflows/ci-qemu.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/ci-qemu.yml): separate slower emulated/platform coverage.
+- [.github/workflows/benchmarks.yml](https://github.com/yanjiew1/quickjs/blob/9c00c24a4c4cb47dc8ce586a8447d37e30fe3b54/.github/workflows/benchmarks.yml): informational parent-versus-candidate performance reports.
 
 Read the failing **step and exact commit**, not only the workflow's overall red/green state. If rewriting a commit, cancel its obsolete pending runs so valid work is not stuck behind them. Keep required history backups before replacing shared history.
 
